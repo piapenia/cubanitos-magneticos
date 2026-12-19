@@ -1,0 +1,10 @@
+# Archivos internos y de estudio (quedan solo en tu compu, no se publican en la web)
+docs/
+supabase/
+servidor.ps1
+contenido-redes/README.md
+contenido-redes/busqueda-inversa/
+contenido-redes/instagram/
+contenido-redes/facebook/*.png
+.DS_Store
+Thumbs.db

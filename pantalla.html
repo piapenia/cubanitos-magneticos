@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Próximas paradas (pantalla) | Cubanitos Magnéticos</title>
+  <meta name="description" content="Cartelería digital de próximas paradas para tablet o TV de Cubanitos Magnéticos.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="kiosk-body">
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="kiosk-top">
+    <div class="kiosk-brand">
+      <img src="assets/img/logo.jpg" alt="" width="82" height="82">
+      <h1 style="margin:0;">
+        <span class="brand-title brand-title--light" style="display:block;font-size:clamp(1.8rem,3.6vw,2.7rem);margin:0;">Cubanitos</span>
+        <span class="brand-subtitle" style="display:block;font-size:clamp(0.95rem,1.8vw,1.3rem);">Magnéticos · Próximas paradas</span>
+      </h1>
+    </div>
+
+    <div class="kiosk-clock-box">
+      <p class="kiosk-clock" style="margin:0;"><span class="sr-only">Hora actual: </span><time id="kiosk-clock">--:--</time></p>
+      <button id="kiosk-fs-btn" type="button" class="btn btn-primary btn-sm">Pantalla completa</button>
+      <a class="btn btn-white btn-sm" href="index.html">Volver al sitio</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="kiosk-main" tabindex="-1">
+    <section class="kiosk-panel" aria-roledescription="carrusel" aria-labelledby="kiosk-carousel-title">
+      <section id="kiosk-live-box" class="kiosk-live" aria-labelledby="kiosk-live-title" hidden>
+        <h2 id="kiosk-live-title" class="card-tag card-tag--live" style="margin:0;"><span aria-hidden="true">●</span> Ahora estamos en</h2>
+        <p id="kiosk-live-place" class="kiosk-stop-place" style="font-size:clamp(1.6rem,3.2vw,2.4rem);"></p>
+        <p id="kiosk-live-info" class="kiosk-stop-details" style="margin:0;"></p>
+      </section>
+
+      <h2 id="kiosk-carousel-title" class="pill-kicker" style="margin:0;">Dónde nos encontrás próximamente</h2>
+
+      <div id="kiosk-slide" role="group" aria-roledescription="parada" aria-label="Parada" aria-live="off" aria-atomic="true">
+        <p id="kiosk-stop-date" class="kiosk-stop-date" style="margin:0.85rem 0 0;">Cargando…</p>
+        <p id="kiosk-stop-place" class="kiosk-stop-place">Cubanitos Magnéticos</p>
+        <p id="kiosk-stop-details" class="kiosk-stop-details" style="margin:0;"></p>
+      </div>
+
+      <div class="kiosk-controls">
+        <button id="kiosk-prev" type="button" class="btn btn-white btn-sm" aria-controls="kiosk-slide">Parada anterior</button>
+        <button id="kiosk-toggle" type="button" class="btn btn-secondary btn-sm" aria-controls="kiosk-slide">Pausar rotación</button>
+        <button id="kiosk-next" type="button" class="btn btn-white btn-sm" aria-controls="kiosk-slide">Parada siguiente</button>
+      </div>
+
+      <div id="kiosk-dots" class="kiosk-dots" aria-hidden="true"></div>
+      <p id="kiosk-sample-notice" hidden style="margin:1rem 0 0;font-size:0.9rem;color:var(--cm-texto-suave);">
+        Mostrando agenda de ejemplo (editar en <code>data/agenda.js</code> o Google Sheets).
+      </p>
+    </section>
+
+    <aside class="kiosk-qr-box" aria-labelledby="kiosk-qr-title">
+      <p class="pill-kicker pill-kicker--blue" style="margin:0;">Agenda en tu celu</p>
+      <h2 id="kiosk-qr-title" style="font-family:var(--font-display);font-size:1.7rem;margin:0;color:var(--cm-chocolate);">
+        Escaneá y seguinos
+      </h2>
+      <div id="kiosk-qr"></div>
+      <p style="margin:0;font-weight:700;color:var(--cm-texto-suave);font-size:0.95rem;">
+        Mirá el mapa, precios de cubanitos y licuados, y reservá el carrito para tu fiesta o cumple.
+      </p>
+    </aside>
+  </main>
+
+  <footer class="kiosk-ticker">
+    <button id="kiosk-ticker-toggle" type="button" class="btn btn-primary btn-sm" aria-controls="kiosk-ticker-track">Pausar texto en movimiento</button>
+    <p class="kiosk-ticker-viewport">
+      <span id="kiosk-ticker-track" class="kiosk-ticker-track">Cubanitos Magnéticos · ¡Imposible resistirse!</span>
+    </p>
+  </footer>
+
+  <script src="assets/vendor/qrcode.js"></script>
+  <script src="data/config.js"></script>
+  <script src="data/agenda.js"></script>
+  <script src="assets/js/agenda.js"></script>
+  <script src="assets/js/pantalla.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartel QR imprimible (A4) | Cubanitos Magnéticos</title>
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Lilita+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link no-print" href="#contenido">Saltar al cartel</a>
+
+  <header class="no-print">
+    <form class="poster-controls" id="poster-form" aria-label="Configuración del cartel">
+      <a class="btn btn-white btn-sm" href="index.html">Volver al sitio</a>
+      <label for="poster-custom-url" style="font-family:var(--font-subtitle);font-weight:700;">URL pública del sitio</label>
+      <input id="poster-custom-url" type="url" inputmode="url" autocomplete="url" placeholder="https://cubanitos-magneticos.vercel.app" aria-describedby="poster-url-warning">
+      <button id="poster-apply-url" type="submit" class="btn btn-secondary btn-sm">Actualizar QR</button>
+      <button id="poster-print-btn" type="button" class="btn btn-primary btn-sm">Imprimir cartel A4</button>
+    </form>
+
+    <div id="poster-url-warning" class="notice-banner" style="margin:1rem auto;max-width:780px;" hidden>
+      <p style="margin:0;"><strong>Antes de imprimir para el carrito:</strong> completá <code>siteUrl</code> en <code>data/config.js</code> (o pegá arriba tu URL pública final) para que el QR apunte a tu web real y no a localhost.</p>
+    </div>
+    <p id="poster-status" class="sr-only" role="status"></p>
+  </header>
+
+  <main id="contenido" class="poster-page" tabindex="-1">
+    <div>
+      <p class="pill-kicker" style="margin:0;">Cubanitos recién rellenos y licuados</p>
+      <h1 class="brand-title" style="font-size:3.4rem;margin-top:0.65rem;">¡Girá la Ruleta Magnética!</h1>
+      <p class="brand-subtitle" style="font-size:1.35rem;">Premios en vivo en el carrito</p>
+    </div>
+
+    <img class="poster-logo" src="assets/img/logo.jpg" width="820" height="1024"
+         alt="Logo de Cubanitos Magnéticos: un imán rojo atrae dos cubanitos rellenos sobre un círculo azul.">
+
+    <div class="poster-qr-grid">
+      <section class="poster-qr-card" aria-labelledby="qr-site-titulo">
+        <h2 id="qr-site-titulo" style="font-family:var(--font-subtitle);font-weight:700;font-size:1.1rem;margin:0 0 0.65rem;color:var(--cm-chocolate);">
+          1. Agenda, precios y eventos
+        </h2>
+        <div id="poster-qr-site"></div>
+        <p id="poster-site-url" style="font-size:0.8rem;margin:0.55rem 0 0;color:var(--cm-texto-suave);word-break:break-all;max-width:240px;"></p>
+      </section>
+
+      <section class="poster-qr-card" style="background:var(--cm-blanco);" aria-labelledby="qr-wa-titulo">
+        <h2 id="qr-wa-titulo" style="font-family:var(--font-subtitle);font-weight:700;font-size:1.1rem;margin:0 0 0.65rem;color:var(--cm-azul-oscuro);">
+          2. WhatsApp directo (eventos y paradas)
+        </h2>
+        <div id="poster-qr-wa"></div>
+        <p id="poster-wa-label" style="font-size:0.85rem;font-weight:700;margin:0.55rem 0 0;color:var(--cm-texto-suave);max-width:220px;">+54 9 2923 42-2060</p>
+      </section>
+    </div>
+
+    <p style="background:var(--cm-amarillo);border:3px solid var(--cm-chocolate);border-radius:18px;padding:0.9rem 1.4rem;width:100%;font-family:var(--font-subtitle);font-weight:700;font-size:1.1rem;margin:0;color:var(--cm-chocolate);">
+      Dulce de leche $1.000 · Bañado en chocolate $1.500 · Licuados frescos · ¡Preguntá por la Ruleta física!
+    </p>
+  </main>
+
+  <script src="assets/vendor/qrcode.js"></script>
+  <script src="data/config.js"></script>
+  <script src="assets/js/qr-cartel.js"></script>
+</body>
+</html>
