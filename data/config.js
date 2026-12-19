@@ -7,8 +7,8 @@ window.CM_CONFIG = {
   instagramUrl: 'https://www.instagram.com/anabelfoissac/',
   facebookUrl: 'https://www.facebook.com/anabel.foissac',
   email: 'hola@cubanitosmagneticos.com',
-  // Completar con la URL pública definitiva al subir la web (ej. https://cubanitos-magneticos.vercel.app)
-  siteUrl: '',
+  // URL pública definitiva publicada en Vercel
+  siteUrl: 'https://cubanitos-magneticos.vercel.app',
   // Opcional 1: pegá acá el link CSV de Google Sheets ("Archivo -> Compartir -> Publicar en la web -> CSV")
   agendaSheetCsvUrl: '',
   // Opcional 2 (gratis y anti-hackeo): credenciales públicas de tu proyecto Supabase (ver supabase/schema.sql)
